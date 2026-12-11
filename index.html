@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HÉRITIER cửa hàng</title>
+<meta name="claude:search" content="Website catalogue của thương hiệu thời trang nam HÉRITIER: áo khoác len kéo khoá, hộp quà Giáng Sinh và bộ sưu tập linen The Everyday. Khách xem lưới sản phẩm, bấm vào từng sản phẩm để mở trang riêng có album ảnh, mô tả, bảng size, rồi bấm sang Shopee, Instagram hoặc Facebook để mua. Phong cách tối giản đen trắng như các shop thời trang cao cấp, ảnh người mẫu tràn viền, lookbook ảnh ngang lướt sang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet menswear boutique, black on white, the clothes do the talking (reference: the shop site the owner pointed to)
+   IDEA a maison storefront: announcement bar, centred wordmark, full-bleed photos, edge-to-edge product grid, product pages
+   PICTURE the brand's own photography, split hero Navy | Olive, packshots that turn to the model on hover
+   COLOUR warm beige ground, near-black ink, one warm chocolate band for the Christmas box
+   TYPE Helvetica Neue (brand font), Arimo fallback; small spaced capitals for labels and names, as in the reference
+   LAYOUT laptop: 4-col grid with hairline gaps, product page = gallery left, sticky info right; phone: 2-col grid, swipe gallery */
+:root{color-scheme:light;--hd:#ede4d3;--bg:#fbf8f3;--ink:#1a1612;--mute:#6f655a;--line:#e4dccd;--soft:#f3eee5;--pk:#f8f6f2;--choc:#3a2219;--onc:#f6efe6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.cap{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:500}
+.pad{padding-inline:max(3vw,16px)}
+.sec{padding-block:clamp(40px,6vw,88px)}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.2}
+h2.cap{font-size:13px;letter-spacing:.14em;margin-bottom:22px}
+p{margin:0}
+.bar{background:#111;color:#fff;text-align:center;padding:9px 16px}
+.bar a{text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:var(--hd);border-bottom:1px solid var(--line)}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:60px}
+.top nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:300;letter-spacing:.12em}
+.bar{font-weight:300;letter-spacing:.14em}
+.top nav a,.top .ic a{text-decoration:none}
+.top nav a:hover{opacity:.6}
+.logo{color:var(--ink);text-decoration:none;display:block}
+.logo .mark{height:18px;width:auto;display:block}
+.top .ic{display:flex;justify-content:flex-end;gap:16px}
+.top .ic a{display:inline-flex;width:28px;height:44px;align-items:center;justify-content:center}
+.top .ic svg{width:19px;height:19px}
+.menu{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;padding:0;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.hero a{position:relative;display:block;aspect-ratio:4/5;max-height:calc(100svh - 100px);width:100%;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.hero a:hover img{transform:scale(1.02)}
+.hero .lbl{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero .lbl b{display:block;font-weight:500;font-size:clamp(15px,1.6vw,20px);letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 22px;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{opacity:.85}
+.btn.wh{border-color:#fff;color:#fff;margin-top:12px}
+.btn.wh:hover{background:#fff;color:#111}
+.btn svg{width:16px;height:16px;flex:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.filt{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:22px}
+.filt button{background:none;border:0;padding:8px 0;color:var(--mute);cursor:pointer;font-family:inherit;border-bottom:1px solid transparent}
+.filt button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 2px}
+.it{display:block;text-decoration:none}
+.it .ph{position:relative;aspect-ratio:4/5;background:var(--pk);overflow:hidden}
+.it .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.it .ph img+img{opacity:0}
+.it:hover .ph img+img,.it:focus-visible .ph img+img{opacity:1}
+.it .tg{position:absolute;left:10px;top:10px;background:#111;color:#fff;padding:3px 8px}
+.it .nm{padding:12px 10px 0;font-size:12.5px;line-height:1.45}
+.it .pr{padding:4px 10px 0;font-size:13px}
+.vrail{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.vrail::-webkit-scrollbar{display:none}
+.vrail figure{flex:0 0 clamp(190px,23vw,290px);margin:0;scroll-snap-align:start;position:relative;cursor:pointer}
+.vrail video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#222;display:block}
+.vrail figcaption{position:absolute;left:12px;bottom:12px;color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.vrail .snd{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.cols a{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;text-decoration:none}
+.cols img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.cols a:hover img{transform:scale(1.03)}
+.cols .lbl{position:absolute;left:0;right:0;bottom:0;padding:22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.45));display:grid;gap:4px}
+.cols .lbl b{font-size:clamp(22px,2.6vw,34px);font-weight:300;letter-spacing:.06em}
+.col{display:none}
+body.v-col .home{display:none}body.v-col .col{display:block}
+.chead{padding-block:8px 28px;display:grid;gap:10px;max-width:720px}
+.chead h1{font-size:clamp(30px,4vw,48px);font-weight:300;letter-spacing:.04em}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.gift{background:var(--choc);color:var(--onc);display:grid;grid-template-columns:1fr 1fr}
+.gift .ph{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--choc)}
+.gift .ph img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+.gift .tx{display:grid;align-content:center;gap:16px;padding:clamp(28px,5vw,72px)}
+.gift h2{font-size:clamp(26px,3vw,38px);font-weight:500;line-height:1.15}
+.gift ul{margin:0;padding-left:18px;color:color-mix(in srgb,var(--onc) 82%,transparent)}
+.gift .pr{font-size:24px}
+.gift .btn{border-color:var(--onc);color:var(--onc)}
+.gift .btn.main{background:var(--onc);color:var(--choc)}
+.gift .note{font-size:13px;color:color-mix(in srgb,var(--onc) 72%,transparent)}
+.rail{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 auto;margin:0;scroll-snap-align:center}
+.rail img{height:clamp(200px,48vw,620px);width:auto;max-width:92vw;object-fit:cover;background:var(--soft)}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.rhead h2.cap{margin:0}
+.rnav{display:flex;gap:8px}
+.rnav button{width:44px;height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.hdots{display:none;gap:6px;justify-content:center;padding-top:10px}
+.hdots i{width:18px;height:2px;background:var(--line)}.hdots i.on{background:var(--ink)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:18px;height:2px;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.2fr);gap:2px;align-items:center}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}
+.vids .tx{padding:clamp(24px,4vw,56px);display:grid;gap:14px}
+.vids h2{font-size:clamp(22px,2.4vw,30px)}
+.mute{color:var(--mute)}
+.combo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 2px}
+.combo .cb{display:grid;gap:6px;align-content:start}
+.cbl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cbl a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border:1px solid var(--ink);text-decoration:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.cbl a:hover{background:var(--ink);color:var(--bg)}
+.cbl svg{width:14px;height:14px}
+.combo img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--soft);margin-bottom:8px;transition:opacity .3s}
+.combo .cb>*:not(img){margin-inline:10px}
+.combo b{font-size:18px;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.szt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.szt button,.chips button,.chips a{min-height:44px;min-width:48px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.szt button[aria-pressed=true],.chips [aria-pressed=true],.chips a.on{border-color:var(--ink)}
+.chips i{width:16px;height:16px;border-radius:50%}
+.chart{border:1px solid var(--line);background:var(--bg)}
+.chart img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.pol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.pol h3{font-size:12px;margin-bottom:12px}
+.pol ul,.pol ol{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--mute)}
+.pol b{color:var(--ink);font-weight:500}
+.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.ch a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 22px;text-decoration:none;display:grid;gap:4px}
+.ch a:hover{background:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:40px}
+
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start}
+.ch b{display:inline-flex;align-items:center;gap:8px}.ch b svg{width:16px;height:16px}
+@media(max-width:700px){footer .in{grid-template-columns:minmax(0,1fr)}}
+footer .logo .mark{height:22px;margin-bottom:8px}
+.pd,.shop{display:none}
+body.v-pd .home,body.v-shop .home{display:none}body.v-pd .pd,body.v-shop .shop{display:block}
+.crumb{padding-block:16px;color:var(--mute)}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
+.pdg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--pk);cursor:zoom-in}
+.info{position:sticky;top:84px;display:grid;gap:22px;padding-bottom:24px}
+.info h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;line-height:1.45}
+.info .pr{font-size:17px;margin-top:-12px}
+.opt{display:grid;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.acts{display:grid;gap:8px}
+.acts .btn{width:100%}
+.acc details{border-top:1px solid var(--line);padding:14px 0}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:18px}
+.acc details[open] summary::after{content:"−"}
+.acc ul,.acc ol{margin:10px 0 0;padding-left:18px;color:var(--mute);display:grid;gap:4px}
+.acc p{color:var(--mute);margin-top:10px}
+.acc img{margin-top:12px;border:1px solid var(--line)}
+.more{margin-top:clamp(40px,6vw,80px)}
+.sztw{overflow-x:auto;margin-top:12px}
+.sztab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.sztab th{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:500;color:var(--mute);text-align:center;padding:10px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+.sztab td{text-align:center;padding:12px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sztab th:first-child,.sztab td:first-child{text-align:left;font-weight:500;color:var(--ink)}
+.sztab tr.on td{background:var(--soft);font-weight:500}
+.sznote{font-size:13px}
+.zoom{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bg) 97%,transparent);display:none;place-items:center;padding:16px}
+.zoom.on{display:grid}.zoom img{max-height:94vh;width:auto}
+.zoom button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid #111;background:#fff;color:#111;font-size:20px;cursor:pointer}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.combo,.ch,.pol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gift,.two,.pdg{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:1fr 1fr}.vids .tx{grid-column:1/-1;order:-1}.info{position:static}.gal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(3vw,16px))}.gal img{scroll-snap-align:start}}
+@media(max-width:700px){.top nav{display:none}.top nav.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--hd);padding:8px 16px 16px;border-bottom:1px solid var(--line);gap:0}.top nav.open a{padding:12px 0}.menu{display:inline-flex;align-items:center}.hero{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.hero::-webkit-scrollbar{display:none}.hero a{flex:0 0 100%;scroll-snap-align:start}.hdots{display:flex}.ch,.pol{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img,.it .ph img{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar cap"><a href="#qua-noel">Hộp quà Giáng Sinh mở bán 15/12 | Xem ngay</a></div>
+<header class="top"><div class="in pad">
+  <div style="display:flex;align-items:center;gap:8px"><button class="menu" id="menu" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <nav class="cap" id="nav"><a href="#top">Trang chủ</a><a href="#san-pham">Sản phẩm</a><a href="#lookbook">Lookbook</a><a href="#doi-hang">Đổi hàng</a></nav></div>
+  <a class="logo" href="#top" aria-label="HÉRITIER trang chủ"><svg class="mark" viewBox="136 352 546 116" fill="currentColor" role="img" aria-label="HÉRITIER"><path d="M 192.851562 417.296875 L 156.289062 417.296875 L 156.289062 382.164062 L 138.722656 382.164062 L 138.722656 465.960938 L 156.289062 465.960938 L 156.289062 430.828125 L 192.851562 430.828125 L 192.851562 465.960938 L 210.417969 465.960938 L 210.417969 382.164062 L 192.851562 382.164062 Z M 192.851562 417.296875"/><path d="M 350.554688 420.613281 C 347.953125 422.65625 344.355469 423.671875 339.757812 423.671875 L 321.667969 423.671875 L 321.667969 396.738281 L 340.796875 396.738281 C 345.394531 396.738281 348.820312 397.824219 351.078125 399.992188 C 353.332031 402.160156 354.460938 405.585938 354.460938 410.269531 C 354.460938 415.128906 353.160156 418.578125 350.554688 420.613281 M 367.925781 424.84375 C 370.832031 420.769531 372.285156 415.910156 372.285156 410.269531 C 372.285156 401.683594 370.03125 394.851562 365.519531 389.777344 C 361.007812 384.703125 353.941406 382.164062 344.3125 382.164062 L 304.101562 382.164062 L 304.101562 465.960938 L 321.667969 465.960938 L 321.667969 438.246094 L 335.460938 438.246094 C 337.890625 438.246094 339.625 438.636719 340.667969 439.417969 C 341.707031 440.195312 342.660156 441.542969 343.53125 443.449219 L 353.417969 465.960938 L 371.636719 465.960938 L 361.484375 442.539062 C 360.617188 440.371094 359.773438 438.636719 358.949219 437.335938 C 358.125 436.03125 357.019531 434.820312 355.628906 433.691406 C 360.921875 431.871094 365.019531 428.921875 367.925781 424.84375"/><path d="M 387.769531 465.960938 L 405.335938 465.960938 L 405.335938 382.164062 L 387.769531 382.164062 Z M 387.769531 465.960938"/><path d="M 418.21875 395.695312 L 443.980469 395.695312 L 443.980469 465.960938 L 461.546875 465.960938 L 461.546875 395.695312 L 487.179688 395.695312 L 487.179688 382.164062 L 418.21875 382.164062 Z M 418.21875 395.695312"/><path d="M 500.0625 465.960938 L 517.628906 465.960938 L 517.628906 382.164062 L 500.0625 382.164062 Z M 500.0625 465.960938"/><path d="M 535.714844 465.960938 L 595.828125 465.960938 L 595.828125 452.429688 L 553.28125 452.429688 L 553.28125 430.828125 L 591.015625 430.828125 L 591.015625 417.296875 L 553.28125 417.296875 L 553.28125 395.828125 L 595.828125 395.828125 L 595.828125 382.164062 L 535.714844 382.164062 Z M 535.714844 465.960938"/><path d="M 657.765625 420.613281 C 655.164062 422.65625 651.5625 423.671875 646.96875 423.671875 L 628.878906 423.671875 L 628.878906 396.738281 L 648.007812 396.738281 C 652.605469 396.738281 656.03125 397.824219 658.289062 399.992188 C 660.542969 402.160156 661.671875 405.585938 661.671875 410.269531 C 661.671875 415.128906 660.367188 418.578125 657.765625 420.613281 M 666.160156 437.335938 C 665.335938 436.03125 664.226562 434.820312 662.839844 433.691406 C 668.132812 431.871094 672.230469 428.921875 675.136719 424.84375 C 678.042969 420.769531 679.496094 415.910156 679.496094 410.269531 C 679.496094 401.683594 677.238281 394.851562 672.730469 389.777344 C 668.21875 384.703125 661.152344 382.164062 651.519531 382.164062 L 611.3125 382.164062 L 611.3125 465.960938 L 628.878906 465.960938 L 628.878906 438.246094 L 642.671875 438.246094 C 645.101562 438.246094 646.835938 438.636719 647.878906 439.417969 C 648.917969 440.195312 649.871094 441.542969 650.738281 443.449219 L 660.628906 465.960938 L 678.84375 465.960938 L 668.695312 442.539062 C 667.828125 440.371094 666.984375 438.636719 666.160156 437.335938"/><path d="M 274.6875 364.792969 L 265.027344 355.132812 L 247.3125 372.851562 L 256.625 382.164062 L 228.503906 382.164062 L 228.503906 465.960938 L 288.617188 465.960938 L 288.617188 452.429688 L 246.070312 452.429688 L 246.070312 430.828125 L 283.804688 430.828125 L 283.804688 417.296875 L 246.070312 417.296875 L 246.070312 395.828125 L 288.617188 395.828125 L 288.617188 382.164062 L 257.316406 382.164062 Z M 274.6875 364.792969"/></svg></a>
+  <div class="ic" id="ic"></div>
+</div></header>
+
+<main id="top">
+<div class="home">
+<section class="hero" id="hero">
+  <a href="#sp-zip-navy"><img src="img/g-zip-navy-1.webp" alt="Áo khoác len kéo khoá màu navy"></a>
+  <a href="#sp-zip-olive"><img src="img/g-zip-olive-1.webp" alt="Áo khoác len kéo khoá màu olive khaki"></a>
+</section>
+<div class="hdots" id="hdots" aria-hidden="true"><i class="on"></i><i></i></div>
+<section class="sec pad">
+  <div class="rhead"><h2 class="cap">Sản phẩm nổi bật</h2><a class="btn" href="#san-pham">Xem tất cả</a></div>
+  <div class="grid" id="feat"></div>
+</section>
+
+
+<section class="gift" id="qua-noel">
+  <div class="ph"><img src="img/p-zip-navy.webp" alt="Áo khoác len kéo khoá" loading="lazy"><img src="img/p-polo.webp" alt="Áo polo Mongtoghi nâu vang" loading="lazy"></div>
+  <div class="tx">
+    <span class="cap">Mở bán 15/12 đến 25/12 · 30 hộp</span>
+    <h2>Hộp quà Giáng Sinh, dành riêng size S</h2>
+    <ul><li>Áo khoác len kéo khoá size S</li><li>Áo polo Mongtoghi nâu vang size S</li><li>Hộp quà và thiệp</li></ul>
+    <div class="pr">685.000₫</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn main" href="#sp-hop-qua">Xem hộp quà</a></div>
+    <p class="note">Hợp người nặng 55 đến 61 kg, cao 1m60 đến 1m71.</p>
+  </div>
+</section>
+
+<section class="sec" id="lookbook">
+  <h2 class="cap pad">Lookbook · Bộ sưu tập The Everyday</h2>
+  <div class="cols">
+    <a href="#bst-xuan-he"><img src="img/lb-4.webp" alt="The Everyday Drop 1 Xuân Hè" loading="lazy"><span class="lbl"><span class="cap">The Everyday · Drop 1</span><b>Xuân Hè</b></span></a>
+    <a href="#bst-thu-dong"><img src="img/lbz-3.webp" alt="The Everyday Drop 2 Thu Đông" loading="lazy"><span class="lbl"><span class="cap">The Everyday · Drop 2</span><b>Thu Đông</b></span></a>
+  </div>
+</section>
+
+
+<section class="sec pad">
+  <h2 class="cap">Combo The Everyday</h2>
+  <div class="combo" id="combos"></div>
+</section>
+
+
+<section class="sec pad" id="doi-hang">
+  <h2 class="cap">Chính sách đổi hàng</h2>
+  <div class="pol">
+    <div><h3 class="cap">Điều kiện</h3><ul>
+      <li><b>Đổi size, đổi màu 1 lần trong 5 ngày</b> kể từ ngày nhận hàng.</li>
+      <li>Sản phẩm còn nguyên tag, chưa sử dụng, chưa giặt, không có mùi lạ.</li>
+      <li>Chỉ nhận đổi hàng, không nhận trả hàng, trừ sản phẩm lỗi do sản xuất.</li>
+      <li>Khi đổi, chọn sản phẩm có giá trị ngang hoặc cao hơn. HÉRITIER không hoàn tiền chênh lệch.</li></ul></div>
+    <div><h3 class="cap">Cách đổi</h3><ol>
+      <li>Nhắn HÉRITIER qua Instagram hoặc Facebook, kèm mã đơn, ảnh sản phẩm và size, màu cần đổi.</li>
+      <li>Sau khi được xác nhận, gửi lại sản phẩm trong 2 ngày. HÉRITIER kiểm tra rồi gửi sản phẩm mới sớm nhất.</li>
+      <li>Hàng lỗi do sản xuất hoặc gửi nhầm mẫu, nhầm size: báo trong 7 ngày kèm ảnh hoặc video. HÉRITIER đổi 2 chiều hoặc hoàn tiền và chịu toàn bộ phí ship.</li>
+      <li>Thời gian đổi khoảng 1 đến 2 ngày nội thành Hà Nội, 2 đến 4 ngày ngoại thành và tỉnh khác.</li></ol></div>
+    <div><h3 class="cap">Lưu ý</h3><ul>
+      <li>Nên quay video khi mở hàng để xử lý nhanh hơn nếu có sự cố.</li>
+      <li>Tư vấn size mang tính tham khảo. Nếu chọn chưa vừa, HÉRITIER hỗ trợ đổi theo chính sách trên.</li>
+      <li><b>Đơn mua trên Shopee được xử lý theo chính sách đổi trả của Shopee.</b></li></ul></div>
+  </div>
+</section>
+
+</div>
+
+<section class="sec pad shop" id="san-pham">
+  <div class="crumb cap" style="padding-top:0"><a href="#top">Trang chủ</a> / Sản phẩm</div>
+  <h1 class="cap" style="font-size:20px;letter-spacing:.12em;margin-bottom:22px">Tất cả sản phẩm</h1>
+  <div class="filt cap" id="filt" role="group" aria-label="Lọc sản phẩm"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="col" id="col"></section>
+<section class="pd pad" id="pd"></section>
+</main>
+
+<footer id="mua-o-dau"><div class="in pad">
+  <div class="fl"><a class="logo" href="#top"><svg class="mark" viewBox="136 352 546 116" fill="currentColor" role="img" aria-label="HÉRITIER"><path d="M 192.851562 417.296875 L 156.289062 417.296875 L 156.289062 382.164062 L 138.722656 382.164062 L 138.722656 465.960938 L 156.289062 465.960938 L 156.289062 430.828125 L 192.851562 430.828125 L 192.851562 465.960938 L 210.417969 465.960938 L 210.417969 382.164062 L 192.851562 382.164062 Z M 192.851562 417.296875"/><path d="M 350.554688 420.613281 C 347.953125 422.65625 344.355469 423.671875 339.757812 423.671875 L 321.667969 423.671875 L 321.667969 396.738281 L 340.796875 396.738281 C 345.394531 396.738281 348.820312 397.824219 351.078125 399.992188 C 353.332031 402.160156 354.460938 405.585938 354.460938 410.269531 C 354.460938 415.128906 353.160156 418.578125 350.554688 420.613281 M 367.925781 424.84375 C 370.832031 420.769531 372.285156 415.910156 372.285156 410.269531 C 372.285156 401.683594 370.03125 394.851562 365.519531 389.777344 C 361.007812 384.703125 353.941406 382.164062 344.3125 382.164062 L 304.101562 382.164062 L 304.101562 465.960938 L 321.667969 465.960938 L 321.667969 438.246094 L 335.460938 438.246094 C 337.890625 438.246094 339.625 438.636719 340.667969 439.417969 C 341.707031 440.195312 342.660156 441.542969 343.53125 443.449219 L 353.417969 465.960938 L 371.636719 465.960938 L 361.484375 442.539062 C 360.617188 440.371094 359.773438 438.636719 358.949219 437.335938 C 358.125 436.03125 357.019531 434.820312 355.628906 433.691406 C 360.921875 431.871094 365.019531 428.921875 367.925781 424.84375"/><path d="M 387.769531 465.960938 L 405.335938 465.960938 L 405.335938 382.164062 L 387.769531 382.164062 Z M 387.769531 465.960938"/><path d="M 418.21875 395.695312 L 443.980469 395.695312 L 443.980469 465.960938 L 461.546875 465.960938 L 461.546875 395.695312 L 487.179688 395.695312 L 487.179688 382.164062 L 418.21875 382.164062 Z M 418.21875 395.695312"/><path d="M 500.0625 465.960938 L 517.628906 465.960938 L 517.628906 382.164062 L 500.0625 382.164062 Z M 500.0625 465.960938"/><path d="M 535.714844 465.960938 L 595.828125 465.960938 L 595.828125 452.429688 L 553.28125 452.429688 L 553.28125 430.828125 L 591.015625 430.828125 L 591.015625 417.296875 L 553.28125 417.296875 L 553.28125 395.828125 L 595.828125 395.828125 L 595.828125 382.164062 L 535.714844 382.164062 Z M 535.714844 465.960938"/><path d="M 657.765625 420.613281 C 655.164062 422.65625 651.5625 423.671875 646.96875 423.671875 L 628.878906 423.671875 L 628.878906 396.738281 L 648.007812 396.738281 C 652.605469 396.738281 656.03125 397.824219 658.289062 399.992188 C 660.542969 402.160156 661.671875 405.585938 661.671875 410.269531 C 661.671875 415.128906 660.367188 418.578125 657.765625 420.613281 M 666.160156 437.335938 C 665.335938 436.03125 664.226562 434.820312 662.839844 433.691406 C 668.132812 431.871094 672.230469 428.921875 675.136719 424.84375 C 678.042969 420.769531 679.496094 415.910156 679.496094 410.269531 C 679.496094 401.683594 677.238281 394.851562 672.730469 389.777344 C 668.21875 384.703125 661.152344 382.164062 651.519531 382.164062 L 611.3125 382.164062 L 611.3125 465.960938 L 628.878906 465.960938 L 628.878906 438.246094 L 642.671875 438.246094 C 645.101562 438.246094 646.835938 438.636719 647.878906 439.417969 C 648.917969 440.195312 649.871094 441.542969 650.738281 443.449219 L 660.628906 465.960938 L 678.84375 465.960938 L 668.695312 442.539062 C 667.828125 440.371094 666.984375 438.636719 666.160156 437.335938"/><path d="M 274.6875 364.792969 L 265.027344 355.132812 L 247.3125 372.851562 L 256.625 382.164062 L 228.503906 382.164062 L 228.503906 465.960938 L 288.617188 465.960938 L 288.617188 452.429688 L 246.070312 452.429688 L 246.070312 430.828125 L 283.804688 430.828125 L 283.804688 417.296875 L 246.070312 417.296875 L 246.070312 395.828125 L 288.617188 395.828125 L 288.617188 382.164062 L 257.316406 382.164062 Z M 274.6875 364.792969"/></svg></a><p class="mute" style="font-size:13px">Thời trang nam · heritier.vn</p></div>
+  <div class="fr"><div class="ch" id="channels"></div></div>
+</div></footer>
+<div class="zoom" id="zoom" role="dialog" aria-label="Xem ảnh lớn"><button type="button" aria-label="Đóng">×</button><img alt=""></div>
+
+<script>
+{
+/* Link các kênh bán. */
+const CH={
+  ig:{name:'Instagram',url:'https://www.instagram.com/heritier.vn/',dm:'https://ig.me/m/heritier.vn',note:'@heritier.vn · nhắn tin đặt hàng'},
+  fb:{name:'Facebook',url:'https://www.facebook.com/profile.php?id=61584030748965',note:'Fanpage Heritier'},
+  sp:{name:'Shopee',url:'https://shopee.vn/shop/1850304034',note:'Gian hàng Heritier'}
+};
+const ICON={
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg>',
+  sp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16l-1.2 12H5.2z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/></svg>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>n.toLocaleString('vi-VN')+'₫';
+const ext=(u,label,cls)=>`<a class="btn ${cls||''}" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>`;
+const SPU=id=>'https://shopee.vn/product/1850304034/'+id;
+
+const ZIPB=['Dệt kim 100% cotton tự nhiên','Khoá kéo hai chiều','Cổ trụ (stand collar)','Tay raglan dệt gân','Form Regular Fit, ôm vừa và tôn vai','Sản xuất tại Việt Nam'];
+const ZIPC=['Chất liệu: 100% cotton, mềm, thoáng khí, giữ ấm khi trời chuyển lạnh','Kéo khoá kín, lộn trái áo khi giặt','Giặt tay hoặc giặt máy nhẹ, nước lạnh dưới 30°C','Lần giặt đầu nên giặt riêng, không dùng thuốc tẩy','Ép nước bằng khăn khô, không vắt xoắn','Phơi phẳng nơi thoáng mát, không treo móc khi áo còn ướt'];
+const LINC=['Chất liệu: linen cao cấp, nhẹ, thoáng khí, thấm hút tốt','Giặt tay hoặc giặt máy nhẹ dưới 30°C','Không dùng chất tẩy mạnh, không ngâm lâu','Phơi nơi thoáng mát, tránh nắng gắt','Ủi ở nhiệt độ trung bình'];
+const gal=(k,n)=>Array.from({length:n},(_,i)=>`g-${k}-${i+1}`);
+const P=[
+ {k:'zip-navy',cat:'dong',nm:'Áo khoác len kéo khoá 2 chiều',col:'Navy',p:575000,id:'51320939484',s:['S','M','L'],pk:'p-zip-navy',g:['p-zip-navy',...gal('zip-navy',9)],sz:'zip',fam:'zip',sw:'#1f2a44',b:ZIPB,c:ZIPC},
+ {k:'zip-olive',cat:'dong',nm:'Áo khoác len kéo khoá 2 chiều',col:'Olive Khaki',p:575000,id:'51320939484',s:['S','M','L'],pk:'p-zip-olive',g:['p-zip-olive',...gal('zip-olive',8)],sz:'zip',fam:'zip',sw:'#5b5c44',b:ZIPB,c:ZIPC},
+ {k:'hop-qua',cat:'qua',nm:'Hộp quà Giáng Sinh',col:'Size S',p:685000,s:['S'],pk:'p-zip-duo',g:['p-zip-duo','p-zip-navy','p-zip-olive','p-polo','g-polo-1','g-zip-navy-1'],sz:'gift',tag:'Mở bán 15/12',b:['Áo khoác len kéo khoá size S (Navy hoặc Olive Khaki)','Áo polo dệt kim Mongtoghi nâu vang size S','Hộp quà và thiệp','Mở bán từ 15/12 đến 25/12/2026, chỉ 30 hộp','Hợp người nặng 55 đến 61 kg, cao 1m60 đến 1m71','Đặt qua Instagram hoặc Facebook'],c:ZIPC},
+ {k:'so-mi',cat:'he',nm:'Áo sơ mi linen tay dài',col:'Navy',p:347000,id:'51161794344',s:['S','M','L'],pk:'p-shirt',g:['p-shirt',...gal('shirt',9)],sz:'shirt',b:['Linen cao cấp, càng giặt càng mềm','Cổ sơ mi cổ điển','Hàng khuy phía trước','Tay dài, xắn gọn linh hoạt','Form Regular Fit, dáng suông vừa người','Sản xuất tại Việt Nam'],c:['Chất liệu: linen cao cấp, nhẹ, thấm hút tốt','Lộn trái áo trước khi giặt, nước dưới 30°C','Không dùng chất tẩy chứa clo, không ngâm lâu','Phơi nơi thoáng mát, tránh nắng trực tiếp','Ủi nhiệt độ trung bình, treo móc để giữ phom']},
+ {k:'polo',cat:'he',nm:'Áo polo dệt kim Mongtoghi cổ V',col:'Nâu vang',p:338000,id:'48211805979',s:['S','M','L'],pk:'p-polo',g:['p-polo',...gal('polo',7)],sz:'polo',b:['Dệt kim Mongtoghi, bề mặt tinh tế','Cổ V mở, không cúc','Bo dệt ở gấu giữ form gọn','Ít nhăn, mềm mịn, co giãn tự nhiên','Form Regular Fit, suông nhẹ','Sản xuất tại Việt Nam'],c:['Chất liệu: dệt kim Mongtoghi, thoáng khí, co giãn','Lộn trái áo khi giặt, nước dưới 30°C','Không dùng chất tẩy chứa clo, không ngâm lâu','Phơi nơi thoáng mát, tránh nắng trực tiếp','Phơi ngang hoặc gấp đôi qua móc để không giãn vai']},
+ {k:'quan-dai',cat:'he',nm:'Quần dài linen ống suông',col:'Trắng kem',p:338000,id:'55811784533',s:['S','M','L'],pk:'p-trousers',g:['p-trousers',...gal('trousers',6)],sz:'trousers',b:['Linen cao cấp, bề mặt vải tự nhiên','Form Relaxed Straight Fit, ống suông','Cạp tối giản','Túi hai bên tiện dụng','Dễ phối với sơ mi, polo hoặc áo thun','Sản xuất tại Việt Nam'],c:LINC},
+ {k:'quan-short',cat:'he',nm:'Quần short linen',col:'Be',p:257000,id:'41231507622',s:['S','M','L','XL'],pk:'p-shorts',g:['p-shorts',...gal('shorts',7)],sz:'shorts',b:['Linen cao cấp, nhẹ và mát','Form Relaxed Fit, độ dài vừa phải','Cạp chun co giãn có dây rút','Túi hai bên tiện dụng','Hợp đi biển, du lịch, dạo phố','Sản xuất tại Việt Nam'],c:LINC}
+];
+const SIZES={
+ zip:{h:['Size','Dài áo','Dài tay','Rộng tay','Cân nặng','Chiều cao'],r:[['S','64','66','15','55–62 kg','1m60–1m70'],['M','66','68','16','63–76 kg','1m68–1m78'],['L','68','70','17','76–85 kg','1m75–1m90']]},
+ polo:{h:['Size','Ngực','Vòng eo','Cân nặng','Chiều cao'],r:[['S','80–88','68–76','50–60 kg','1m60–1m68'],['M','88–96','76–84','60–70 kg','1m68–1m75'],['L','96–104','84–92','70–80 kg','1m75–1m80']]},
+ shirt:{h:['Size','Ngực','Dài áo','Vai','Dài tay','Cân nặng'],r:[['S','118','71','51','58.5','50–60 kg'],['M','120','73','52','59.5','60–70 kg'],['L','122','75','53','60.5','70–80 kg']]},
+ trousers:{h:['Size','Vòng eo (chun)','Rộng ống','Cân nặng','Chiều cao'],r:[['S','72–80','22','50–62 kg','1m65–1m72'],['M','78–86','23','62–75 kg','1m70–1m78'],['L','84–92','24','75–88 kg','1m75–1m85']]},
+ gift:{multi:[{t:'Áo len dệt kim',h:['Size','Dài áo','Ngang ngực','Rộng tay','Dài tay','Cân nặng','Chiều cao'],r:[['S','64','53','15','66','55–61 kg','1m60–1m71']]},{t:'Áo polo Mongtoghi',h:['Size','Dài áo','Ngang ngực','Rộng tay','Cân nặng','Chiều cao'],r:[['S','61','52','13','55–61 kg','1m60–1m71']]}]},
+ shorts:{h:['Size','Vòng eo (chun)','Vòng mông','Dài cạp','Dài quần','Cân nặng'],r:[['S','78','110','31.6','49','50–58 kg'],['M','82','114','32','50','58–67 kg'],['L','86','118','32.5','51','67–76 kg'],['XL','90','122','33','52','76–90 kg']]}
+};
+const szTable=(k,sel)=>{const d=SIZES[k];if(d.multi)return d.multi.map(m=>`<p class="cap" style="margin-top:14px;color:var(--ink)">${m.t}</p>`+one(m,sel)).join('')+note;return one(d,sel)+note};
+const note=`<p class="sznote">Số đo tính bằng cm, có thể chênh 1–2 cm. Đứng giữa hai size, bạn nên chọn size lớn hơn hoặc nhắn để được tư vấn.</p>`;
+const one=(d,sel)=>{return `<div class="sztw"><table class="sztab"><thead><tr>${d.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${d.r.map(r=>`<tr data-s="${r[0]}" class="${r[0]===sel?'on':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+const F=[['all','Tất cả'],['dong','Thu đông'],['qua','Quà Noel'],['he','Xuân Hè']];
+const COMBO=[['Sơ mi linen + Quần dài linen',629000,685000,'g-shirt-4'],['Polo dệt kim + Quần dài linen',619000,676000,'g-trousers-1'],['Sơ mi linen + Quần short linen',549000,604000,'g-shorts-7'],['Polo dệt kim + Quần short linen',539000,595000,'g-shorts-5']];
+
+const card=x=>`<a class="it" href="#sp-${x.k}"><div class="ph"><img src="img/${x.pk}.webp" alt="${esc(x.nm+' '+x.col)}" loading="lazy"><img src="img/${x.g[1]}.webp" alt="" loading="lazy">${x.tag?`<span class="tg cap">${esc(x.tag)}</span>`:''}</div><div class="nm cap">${esc(x.nm)} / ${esc(x.col)}</div><div class="pr">${vnd(x.p)}</div></a>`;
+
+/* header icons, footer, channels */
+document.getElementById('ic').innerHTML=['ig','fb','sp'].map(k=>`<a href="${esc(CH[k].url)}" target="_blank" rel="noopener" aria-label="${CH[k].name}" title="${CH[k].name}">${ICON[k]}</a>`).join('');
+document.getElementById('channels').innerHTML=['ig','fb','sp'].map(k=>`<a href="${esc(k==='ig'?CH.ig.dm:CH[k].url)}" target="_blank" rel="noopener"><b class="cap">${ICON[k]}${CH[k].name}</b><span class="mute">${esc(CH[k].note)}</span></a>`).join('');
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')});
+
+/* grid */
+const grid=document.getElementById('grid'),filt=document.getElementById('filt');
+let cur='all';try{cur=localStorage.getItem('hf')||'all'}catch(e){}
+const renderGrid=()=>{grid.innerHTML=P.filter(x=>cur==='all'||x.cat===cur).map(card).join('');filt.innerHTML=F.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')};
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('hf',cur)}catch(e){}renderGrid()});
+renderGrid();
+document.getElementById('feat').innerHTML=['zip-navy','zip-olive','hop-qua','polo'].map(k=>card(P.find(x=>x.k===k))).join('');
+
+/* collections */
+const COLS={'thu-dong':{nm:'Drop 2 · Thu Đông',sub:'Bộ sưu tập The Everyday',d:'Áo khoác len kéo khoá hai chiều, dệt kim 100% cotton, hai màu Navy và Olive Khaki. Dáng Regular Fit, cổ trụ, tay raglan dệt gân.',cats:['dong','qua'],lb:[['lbz-3','Navy và Olive Khaki'],['lbz-2','Introducing The Everyday Drop 2'],['lbz-4','Full Zip Knit Navy'],['lbz-5','Full Zip Knit Olive Khaki']]},
+ 'xuan-he':{nm:'Drop 1 · Xuân Hè',sub:'Bộ sưu tập The Everyday',d:'Sơ mi linen, polo dệt kim Mongtoghi, quần dài và quần short linen. Chất liệu thoáng mát, phom tối giản, dễ phối cho ngày thường và du lịch.',cats:['he'],lb:[['lb-1','Introducing The Everyday'],['lb-2','Polo Mongtoghi nâu vang'],['lb-3','Polo và quần linen'],['lb-4','Sơ mi linen navy'],['lb-5','Short linen và sơ mi']]}};
+const colEl=document.getElementById('col');
+const renderCol=k=>{const c=COLS[k],o=k==='thu-dong'?'xuan-he':'thu-dong';
+ colEl.innerHTML=`<div class="pad"><div class="crumb cap"><a href="#top">Trang chủ</a> / <a href="#lookbook">Lookbook</a> / ${esc(c.nm)}</div><div class="chead"><span class="cap mute">${esc(c.sub)}</span><h1>${esc(c.nm)}</h1><p class="mute">${esc(c.d)}</p></div>
+ <div class="rhead"><span class="cap mute">${c.lb.length} ảnh · lướt ngang</span><div class="rnav"><button type="button" class="rp" aria-label="Ảnh trước">←</button><button type="button" class="rn" aria-label="Ảnh sau">→</button></div></div></div>
+ <div class="rail" tabindex="0" aria-label="Ảnh lookbook ${esc(c.nm)}">${c.lb.map(([f,a])=>`<figure><img src="img/${f}.webp" alt="${esc(a)}"></figure>`).join('')}</div>
+ <div class="sec pad"><h2 class="cap">Sản phẩm trong drop</h2><div class="grid">${P.filter(x=>c.cats.includes(x.cat)).map(card).join('')}</div></div>
+ <div class="pad" style="padding-bottom:56px"><a class="btn" href="#bst-${o}">Xem ${esc(COLS[o].nm)} →</a></div>`;
+ const r=colEl.querySelector('.rail');
+ const idx=()=>{const m=r.scrollLeft+r.clientWidth/2;let b=0,d=1e9;[...r.children].forEach((f,i)=>{const z=Math.abs(f.offsetLeft+f.offsetWidth/2-m);if(z<d){d=z;b=i}});return b};
+ const go=i=>{const f=r.children[Math.max(0,Math.min(r.children.length-1,i))];r.scrollTo({left:f.offsetLeft-(r.clientWidth-f.offsetWidth)/2,behavior:'smooth'})};
+ colEl.querySelector('.rp').addEventListener('click',()=>go(idx()-1));colEl.querySelector('.rn').addEventListener('click',()=>go(idx()+1));
+ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(idx()+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(idx()-1);e.preventDefault()}});
+};
+
+/* hero swipe dots (phone) */
+const hero=document.getElementById('hero'),hd=document.getElementById('hdots');
+hero.addEventListener('scroll',()=>{const n=Math.round(hero.scrollLeft/hero.clientWidth);[...hd.children].forEach((d,i)=>d.classList.toggle('on',i===n))},{passive:true});
+/* combos, size */
+document.getElementById('combos').innerHTML=COMBO.map(([n,p,o,img])=>`<div class="cb"><img src="img/${img}.webp" alt="${esc(n)}" loading="lazy"><span class="cap" style="font-size:12px">${esc(n)}</span><b>${vnd(p)}</b><span class="mute" style="font-size:13px">Mua lẻ ${vnd(o)}, tiết kiệm ${vnd(o-p)}</span><span class="cbl"><a href="${esc(CH.ig.dm)}" target="_blank" rel="noopener">${ICON.ig}Instagram</a><a href="${esc(CH.fb.url)}" target="_blank" rel="noopener">${ICON.fb}Facebook</a></span></div>`).join('');
+
+
+/* product page */
+const pd=document.getElementById('pd');let selSize='';
+const renderPd=x=>{
+  const fam=x.fam?P.filter(y=>y.fam===x.fam):[];
+  const same=y=>x.fam&&y.fam===x.fam?1:(y.cat===x.cat?.5:0);const rel=P.filter(y=>y.k!==x.k).sort((a,b)=>same(b)-same(a)).slice(0,4);
+  const buy=x.id?ext(SPU(x.id),ICON.sp+'Mua trên Shopee','main')+ext(CH.ig.dm,ICON.ig+'Nhắn Instagram')+ext(CH.fb.url,ICON.fb+'Nhắn Facebook')
+                :ext(CH.ig.dm,ICON.ig+'Đặt qua Instagram','main')+ext(CH.fb.url,ICON.fb+'Đặt qua Facebook');
+  pd.innerHTML=`<div class="crumb cap"><a href="#top">Trang chủ</a> / <a href="#san-pham">Sản phẩm</a> / ${esc(x.nm)}</div>
+  <div class="pdg"><div class="gal" id="gal">${x.g.map((f,i)=>`<img src="img/${f}.webp" alt="${esc(x.nm+' '+x.col)} ảnh ${i+1}" ${i>1?'loading="lazy"':''}>`).join('')}</div>
+  <div class="info"><h1>${esc(x.nm)} / ${esc(x.col)}</h1><div class="pr">${vnd(x.p)}</div>
+   ${fam.length>1?`<div class="opt"><span class="cap mute">Màu: ${esc(x.col)}</span><div class="chips">${fam.map(y=>`<a href="#sp-${y.k}" class="${y.k===x.k?'on':''}" aria-label="${esc(y.col)}"><i style="background:${y.sw}"></i>${esc(y.col)}</a>`).join('')}</div></div>`:''}
+   <div class="opt"><span class="cap mute" id="szl">Size${selSize&&x.s.includes(selSize)?': '+selSize:''}</span><div class="chips" id="szc">${x.s.map(s=>`<button type="button" aria-pressed="${s===selSize}">${s}</button>`).join('')}</div></div>
+   <div class="acts">${buy}</div>
+   <p class="mute" style="font-size:13px">Chưa chắc size? Nhắn chiều cao và cân nặng qua Instagram hoặc Facebook để được tư vấn.</p>
+   <div class="acc">
+    <details open><summary class="cap">Mô tả sản phẩm</summary><ul>${x.b.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
+    <details><summary class="cap">Chất liệu và bảo quản</summary><ul>${x.c.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
+    <details id="szd"><summary class="cap">Bảng size (cm)</summary>${szTable(x.sz,selSize)}</details>
+    <details><summary class="cap">Đổi hàng</summary><p>Đổi size, đổi màu 1 lần trong 5 ngày kể từ khi nhận hàng, sản phẩm còn nguyên tag và chưa giặt. Đơn mua trên Shopee theo chính sách của Shopee. <a href="#doi-hang">Xem đầy đủ</a></p></details>
+   </div></div></div>
+  <div class="more"><h2 class="cap">Có thể bạn cũng thích</h2><div class="grid">${rel.map(card).join('')}</div></div>`;
+  document.getElementById('szc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;selSize=b.textContent;pd.querySelectorAll('#szc button').forEach(z=>z.setAttribute('aria-pressed',z===b));document.getElementById('szl').textContent='Size: '+selSize;pd.querySelectorAll('.sztab tr[data-s]').forEach(r=>r.classList.toggle('on',r.dataset.s===selSize))});
+  document.getElementById('gal').addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const z=document.getElementById('zoom');z.querySelector('img').src=e.target.src;z.classList.add('on')});
+};
+const zoom=document.getElementById('zoom');
+zoom.addEventListener('click',()=>zoom.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zoom.classList.remove('on')});
+
+/* routing on #sp-... */
+const route=()=>{
+  const h=location.hash.slice(1),x=h.startsWith('sp-')&&P.find(y=>'sp-'+y.k===h),B=document.body;
+  const was=B.className;B.classList.remove('v-pd','v-shop','v-col');
+  if(x){renderPd(x);B.classList.add('v-pd');document.title=x.nm+' / '+x.col+' · HÉRITIER';window.scrollTo(0,0);return}
+  if(h.startsWith('bst-')&&COLS[h.slice(4)]){renderCol(h.slice(4));B.classList.add('v-col');document.title='The Everyday '+COLS[h.slice(4)].nm+' · HÉRITIER';window.scrollTo(0,0);return}
+  if(h==='san-pham'){B.classList.add('v-shop');document.title='Sản phẩm · HÉRITIER';window.scrollTo(0,0);return}
+  document.title='HÉRITIER cửa hàng';
+  if(was){const t=h&&document.getElementById(h);requestAnimationFrame(()=>t?t.scrollIntoView():window.scrollTo(0,0))}
+};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
