@@ -93,6 +93,12 @@ body.v-col .home{display:none}body.v-col .col{display:block}
 .gift .btn{border-color:var(--onc);color:var(--onc)}
 .gift .btn.main{background:var(--onc);color:var(--choc)}
 .gift .note{font-size:13px;color:color-mix(in srgb,var(--onc) 72%,transparent)}
+.lbg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-bottom:clamp(24px,4vw,48px)}
+.lbg figure{margin:0;overflow:hidden;background:var(--soft)}
+.lbg img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .8s ease}
+.lbg figure:hover img{transform:scale(1.02)}
+.lbg .l{grid-column:span 6;aspect-ratio:3/2}.lbg .p3{grid-column:span 2;aspect-ratio:4/5}.lbg .p2{grid-column:span 3;aspect-ratio:4/5}
+@media(max-width:700px){.lbg{grid-template-columns:1fr 1fr;gap:6px}.lbg .l{grid-column:span 2}.lbg .p3,.lbg .p2{grid-column:span 1}.lbg .p3.f{grid-column:span 2}}
 .rail{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail figure{flex:0 0 auto;margin:0;scroll-snap-align:center}
@@ -325,17 +331,18 @@ document.getElementById('feat').innerHTML=['zip-navy','zip-olive','hop-qua','pol
 const COLS={'thu-dong':{nm:'Drop 2 · Thu Đông',sub:'Bộ sưu tập The Everyday',d:'Áo khoác len kéo khoá hai chiều, dệt kim 100% cotton, hai màu Navy và Olive Khaki. Dáng Regular Fit, cổ trụ, tay raglan dệt gân.',cats:['dong','qua'],lb:[['lbz-3','Navy và Olive Khaki'],['lbz-2','Introducing The Everyday Drop 2'],['lbz-4','Full Zip Knit Navy'],['lbz-5','Full Zip Knit Olive Khaki']]},
  'xuan-he':{nm:'Drop 1 · Xuân Hè',sub:'Bộ sưu tập The Everyday',d:'Sơ mi linen, polo dệt kim Mongtoghi, quần dài và quần short linen. Chất liệu thoáng mát, phom tối giản, dễ phối cho ngày thường và du lịch.',cats:['he'],lb:[['lb-1','Introducing The Everyday'],['lb-2','Polo Mongtoghi nâu vang'],['lb-3','Polo và quần linen'],['lb-4','Sơ mi linen navy'],['lb-5','Short linen và sơ mi']]}};
 const colEl=document.getElementById('col');
+const lbHtml=c=>{const ps=P.filter(x=>c.cats.includes(x.cat)&&x.g);const lists=ps.map(x=>x.g.filter(f=>!f.startsWith('p-')).map(f=>[f,x.nm+' '+x.col]));const por=[];for(let i=0;lists.some(l=>l[i]);i++)lists.forEach(l=>{if(l[i])por.push(l[i])});
+ const land=[...c.lb];const out=[];let pi=0,t=0;const im=(f,a,cl)=>`<figure class="${cl}"><img src="img/${f}.webp" alt="${esc(a)}" loading="lazy"></figure>`;
+ while(pi<por.length||land.length){if(t%2===0&&land.length){const[f,a]=land.shift();out.push(im(f,a,'l'))}
+  let n=t%2===0?3:2;const rem=por.length-pi;if(rem<n)n=rem>=2?2:0;if(!n&&!land.length)break;for(let j=0;j<n&&pi<por.length;j++,pi++)out.push(im(por[pi][0],por[pi][1],n===3?'p3'+(j===0?' f':''):'p2'));t++;if(pi>=por.length&&!land.length)break}
+ return out.join('')};
 const renderCol=k=>{const c=COLS[k],o=k==='thu-dong'?'xuan-he':'thu-dong';
  colEl.innerHTML=`<div class="pad"><div class="crumb cap"><a href="#top">Trang chủ</a> / <a href="#lookbook">Lookbook</a> / ${esc(c.nm)}</div><div class="chead"><span class="cap mute">${esc(c.sub)}</span><h1>${esc(c.nm)}</h1><p class="mute">${esc(c.d)}</p></div>
- <div class="rhead"><span class="cap mute">${c.lb.length} ảnh · lướt ngang</span><div class="rnav"><button type="button" class="rp" aria-label="Ảnh trước">←</button><button type="button" class="rn" aria-label="Ảnh sau">→</button></div></div></div>
- <div class="rail" tabindex="0" aria-label="Ảnh lookbook ${esc(c.nm)}">${c.lb.map(([f,a])=>`<figure><img src="img/${f}.webp" alt="${esc(a)}"></figure>`).join('')}</div>
+ </div>
+ <div class="lbg pad" id="lbg">${lbHtml(c)}</div>
  <div class="sec pad"><h2 class="cap">Sản phẩm trong drop</h2><div class="grid">${P.filter(x=>c.cats.includes(x.cat)).map(card).join('')}</div></div>
  <div class="pad" style="padding-bottom:56px"><a class="btn" href="#bst-${o}">Xem ${esc(COLS[o].nm)} →</a></div>`;
- const r=colEl.querySelector('.rail');
- const idx=()=>{const m=r.scrollLeft+r.clientWidth/2;let b=0,d=1e9;[...r.children].forEach((f,i)=>{const z=Math.abs(f.offsetLeft+f.offsetWidth/2-m);if(z<d){d=z;b=i}});return b};
- const go=i=>{const f=r.children[Math.max(0,Math.min(r.children.length-1,i))];r.scrollTo({left:f.offsetLeft-(r.clientWidth-f.offsetWidth)/2,behavior:'smooth'})};
- colEl.querySelector('.rp').addEventListener('click',()=>go(idx()-1));colEl.querySelector('.rn').addEventListener('click',()=>go(idx()+1));
- r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(idx()+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(idx()-1);e.preventDefault()}});
+ colEl.querySelector('#lbg').addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const z=document.getElementById('zoom');z.querySelector('img').src=e.target.src;z.classList.add('on')});
 };
 
 /* hero swipe dots (phone) */
