@@ -302,7 +302,7 @@ const szTable=(k,sel)=>{const d=SIZES[k];if(d.multi)return d.multi.map(m=>`<p cl
 const note=`<p class="sznote">Số đo tính bằng cm, có thể chênh 1–2 cm. Đứng giữa hai size, bạn nên chọn size lớn hơn hoặc nhắn để được tư vấn.</p>`;
 const one=(d,sel)=>{return `<div class="sztw"><table class="sztab"><thead><tr>${d.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${d.r.map(r=>`<tr data-s="${r[0]}" class="${r[0]===sel?'on':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
 const F=[['all','Tất cả'],['dong','Thu đông'],['qua','Quà Noel'],['he','Xuân Hè']];
-const COMBO=[['Sơ mi linen + Quần dài linen',629000,685000,'g-shirt-4'],['Polo dệt kim + Quần dài linen',619000,676000,'g-trousers-1'],['Sơ mi linen + Quần short linen',549000,604000,'g-shorts-7'],['Polo dệt kim + Quần short linen',539000,595000,'g-shorts-5']];
+const COMBO=[['Sơ mi linen + Quần dài linen',629000,685000,'g-shirt-4'],['Polo dệt kim + Quần dài linen',619000,676000,'g-trousers-2'],['Sơ mi linen + Quần short linen',549000,604000,'g-shorts-7'],['Polo dệt kim + Quần short linen',539000,595000,'g-shorts-5']];
 
 const card=x=>`<a class="it" href="#sp-${x.k}"><div class="ph"><img src="img/${x.pk}.webp" alt="${esc(x.nm+' '+x.col)}" loading="lazy"><img src="img/${x.g[1]}.webp" alt="" loading="lazy">${x.tag?`<span class="tg cap">${esc(x.tag)}</span>`:''}</div><div class="nm cap">${esc(x.nm)} / ${esc(x.col)}</div><div class="pr">${vnd(x.p)}</div></a>`;
 
