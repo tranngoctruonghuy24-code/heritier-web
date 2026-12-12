@@ -127,6 +127,13 @@ body.v-col .home{display:none}body.v-col .col{display:block}
 .chips i{width:16px;height:16px;border-radius:50%}
 .chart{border:1px solid var(--line);background:var(--bg)}
 .chart img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.polr{list-style:none;margin:0 calc(-1*max(3vw,16px));padding:0 max(3vw,16px);display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-inline:max(3vw,16px)}
+.polr::-webkit-scrollbar{display:none}
+.polr li{flex:0 0 clamp(220px,24vw,290px);scroll-snap-align:start;background:var(--soft);padding:22px 20px 24px;display:grid;align-content:start;gap:8px}
+.polr span{font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.polr b{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.polr p{color:var(--mute);font-size:13.5px;line-height:1.55}
+@media(max-width:700px){.polr li{flex-basis:72%}#polnav{display:none}}
 .pol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
 .pol h3{font-size:12px;margin-bottom:12px}
 .pol ul,.pol ol{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--mute)}
@@ -230,23 +237,8 @@ body.v-pd .home,body.v-shop .home{display:none}body.v-pd .pd,body.v-shop .shop{d
 
 
 <section class="sec pad" id="doi-hang">
-  <h2 class="cap">Chính sách đổi hàng</h2>
-  <div class="pol">
-    <div><h3 class="cap">Điều kiện</h3><ul>
-      <li><b>Đổi size, đổi màu 1 lần trong 5 ngày</b> kể từ ngày nhận hàng.</li>
-      <li>Sản phẩm còn nguyên tag, chưa sử dụng, chưa giặt, không có mùi lạ.</li>
-      <li>Chỉ nhận đổi hàng, không nhận trả hàng, trừ sản phẩm lỗi do sản xuất.</li>
-      <li>Khi đổi, chọn sản phẩm có giá trị ngang hoặc cao hơn. HÉRITIER không hoàn tiền chênh lệch.</li></ul></div>
-    <div><h3 class="cap">Cách đổi</h3><ol>
-      <li>Nhắn HÉRITIER qua Instagram hoặc Facebook, kèm mã đơn, ảnh sản phẩm và size, màu cần đổi.</li>
-      <li>Sau khi được xác nhận, gửi lại sản phẩm trong 2 ngày. HÉRITIER kiểm tra rồi gửi sản phẩm mới sớm nhất.</li>
-      <li>Hàng lỗi do sản xuất hoặc gửi nhầm mẫu, nhầm size: báo trong 7 ngày kèm ảnh hoặc video. HÉRITIER đổi 2 chiều hoặc hoàn tiền và chịu toàn bộ phí ship.</li>
-      <li>Thời gian đổi khoảng 1 đến 2 ngày nội thành Hà Nội, 2 đến 4 ngày ngoại thành và tỉnh khác.</li></ol></div>
-    <div><h3 class="cap">Lưu ý</h3><ul>
-      <li>Nên quay video khi mở hàng để xử lý nhanh hơn nếu có sự cố.</li>
-      <li>Tư vấn size mang tính tham khảo. Nếu chọn chưa vừa, HÉRITIER hỗ trợ đổi theo chính sách trên.</li>
-      <li><b>Đơn mua trên Shopee được xử lý theo chính sách đổi trả của Shopee.</b></li></ul></div>
-  </div>
+  <div class="rhead"><h2 class="cap">Chính sách đổi hàng</h2><div class="rnav" id="polnav"><button type="button" class="rp" aria-label="Trước">←</button><button type="button" class="rn" aria-label="Sau">→</button></div></div>
+  <ol class="polr" id="polr" tabindex="0" aria-label="Chính sách đổi hàng"><li><span>01</span><b>5 ngày</b><p>Đổi size, đổi màu 1 lần trong 5 ngày kể từ ngày nhận hàng.</p></li><li><span>02</span><b>Nguyên tag</b><p>Sản phẩm chưa mặc, chưa giặt, không có mùi lạ.</p></li><li><span>03</span><b>Chỉ đổi, không trả</b><p>Đổi sang sản phẩm ngang giá hoặc cao hơn, không hoàn tiền chênh lệch. Hàng lỗi sản xuất được trả.</p></li><li><span>04</span><b>Nhắn Instagram / Facebook</b><p>Gửi mã đơn, ảnh sản phẩm và size, màu cần đổi. Gửi lại hàng trong 2 ngày sau khi được xác nhận.</p></li><li><span>05</span><b>Nhận hàng mới</b><p>1–2 ngày nội thành Hà Nội, 2–4 ngày ngoại thành và tỉnh khác.</p></li><li><span>06</span><b>Hàng lỗi, gửi nhầm</b><p>Báo trong 7 ngày kèm ảnh hoặc video. HÉRITIER đổi hoặc hoàn tiền, chịu toàn bộ phí ship. Nên quay video khi mở hàng.</p></li><li><span>07</span><b>Đơn Shopee</b><p>Đơn mua trên Shopee được xử lý theo chính sách đổi trả của Shopee.</p></li></ol>
 </section>
 
 </div>
@@ -394,6 +386,7 @@ const route=()=>{
 };
 window.addEventListener('hashchange',route);route();
 }
+{const r=document.getElementById('polr'),n=document.getElementById('polnav');const st=()=>r.firstElementChild.getBoundingClientRect().width+2;n.querySelector('.rp').onclick=()=>r.scrollBy({left:-st(),behavior:'smooth'});n.querySelector('.rn').onclick=()=>r.scrollBy({left:st(),behavior:'smooth'})}
 </script>
 </body>
 </html>
