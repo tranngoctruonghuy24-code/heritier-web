@@ -170,6 +170,7 @@ body.v-pd .home,body.v-shop .home{display:none}body.v-pd .pd,body.v-shop .shop{d
 .pdg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
 .gw{position:relative;min-width:0}.gcnt{display:none;position:absolute;right:12px;bottom:12px;background:rgba(251,248,243,.85);color:var(--ink);font-size:11px;letter-spacing:.12em;padding:4px 9px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.gal.sq img{aspect-ratio:1/1}
 .gal img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--pk);cursor:zoom-in}
 .info{position:sticky;top:84px;display:grid;gap:22px;padding-bottom:24px}
 .info h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;line-height:1.45}
@@ -204,7 +205,7 @@ body.v-pd .home,body.v-shop .home{display:none}body.v-pd .pd,body.v-shop .shop{d
 </style>
 </head>
 <body>
-<div class="bar cap" hidden><a href="#qua-noel">Hộp quà Giáng Sinh mở bán 15/12 | Xem ngay</a></div>
+<div class="bar cap"><a href="#sp-hop-qua">Christmas Gift Set đã mở bán · chỉ đến 25/12 | Xem ngay</a></div>
 <header class="top"><div class="in pad">
   <div style="display:flex;align-items:center;gap:8px"><button class="menu" id="menu" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   <nav class="cap" id="nav"><a href="#top">Trang chủ</a><a href="#san-pham">Sản phẩm</a><a href="#lookbook">Lookbook</a><a href="#doi-hang">Đổi hàng</a></nav></div>
@@ -225,10 +226,10 @@ body.v-pd .home,body.v-shop .home{display:none}body.v-pd .pd,body.v-shop .shop{d
 </section>
 
 
-<section class="gift" id="qua-noel" hidden>
-  <div class="ph"><img src="img/p-zip-navy.webp" alt="Áo khoác len kéo khoá" loading="lazy"><img src="img/p-polo.webp" alt="Áo polo Mongtoghi nâu vang" loading="lazy"></div>
+<section class="gift" id="qua-noel">
+  <div class="ph"><img src="img/xmas-45.webp" alt="Christmas Gift Set HÉRITIER" loading="lazy"><img src="img/xmas-3.webp" alt="Áo khoác len kéo khoá Olive" loading="lazy"></div>
   <div class="tx">
-    <span class="cap">Mở bán 15/12 đến 25/12 · 30 hộp</span>
+    <span class="cap">Đang mở bán · 15/12 đến 25/12 · chỉ 30 hộp</span>
     <h2>Hộp quà Giáng Sinh, dành riêng size S</h2>
     <ul><li>Áo khoác len kéo khoá size S</li><li>Áo polo Mongtoghi nâu vang size S</li><li>Hộp quà và thiệp</li></ul>
     <div class="pr">685.000₫</div>
@@ -300,7 +301,7 @@ const gal=(k,n)=>Array.from({length:n},(_,i)=>`g-${k}-${i+1}`);
 const P=[
  {k:'zip-navy',cat:'dong',nm:'Áo khoác len kéo khoá 2 chiều',col:'Navy',p:575000,id:'51320939484',s:['S','M','L'],pk:'p-zip-navy',g:['p-zip-navy',...gal('zip-navy',9)],sz:'zip',fam:'zip',sw:'#1f2a44',b:ZIPB,c:ZIPC},
  {k:'zip-olive',cat:'dong',nm:'Áo khoác len kéo khoá 2 chiều',col:'Olive Khaki',p:575000,id:'51320939484',s:['S','M','L'],pk:'p-zip-olive',g:['p-zip-olive',...gal('zip-olive',8)],sz:'zip',fam:'zip',sw:'#5b5c44',b:ZIPB,c:ZIPC},
- {k:'hop-qua',cat:'qua',nm:'Hộp quà Giáng Sinh',col:'Size S',p:685000,s:['S'],pk:'p-zip-duo',g:['p-zip-duo','p-zip-navy','p-zip-olive','p-polo','g-polo-1','g-zip-navy-1'],sz:'gift',tag:'Mở bán 15/12',b:['Áo khoác len kéo khoá size S (Navy hoặc Olive Khaki)','Áo polo dệt kim Mongtoghi nâu vang size S','Hộp quà và thiệp','Mở bán từ 15/12 đến 25/12/2026, chỉ 30 hộp','Hợp người nặng 55 đến 61 kg, cao 1m60 đến 1m71','Đặt qua Instagram hoặc Facebook'],c:ZIPC},
+ {k:'hop-qua',cat:'qua',nm:'Hộp quà Giáng Sinh',col:'Size S',p:685000,s:['S'],pk:'xmas-45',g:['xmas-sq','xmas-2','xmas-3','xmas-4','xmas-5'],sq:1,sz:'gift',tag:'Đang mở bán',b:['Áo khoác len kéo khoá size S (Navy hoặc Olive Khaki)','Áo polo dệt kim Mongtoghi nâu vang size S','Hộp quà và thiệp','Mở bán từ 15/12 đến 25/12/2026, chỉ 30 hộp','Hợp người nặng 55 đến 61 kg, cao 1m60 đến 1m71','Đặt qua Instagram hoặc Facebook'],c:ZIPC},
  {k:'so-mi',cat:'he',nm:'Áo sơ mi linen tay dài',col:'Navy',p:347000,id:'51161794344',s:['S','M','L'],pk:'p-shirt',g:['p-shirt',...gal('shirt',9)],sz:'shirt',b:['Linen cao cấp, càng giặt càng mềm','Cổ sơ mi cổ điển','Hàng khuy phía trước','Tay dài, xắn gọn linh hoạt','Form Regular Fit, dáng suông vừa người','Sản xuất tại Việt Nam'],c:['Chất liệu: linen cao cấp, nhẹ, thấm hút tốt','Lộn trái áo trước khi giặt, nước dưới 30°C','Không dùng chất tẩy chứa clo, không ngâm lâu','Phơi nơi thoáng mát, tránh nắng trực tiếp','Ủi nhiệt độ trung bình, treo móc để giữ phom']},
  {k:'polo',cat:'he',nm:'Áo polo dệt kim Mongtoghi cổ V',col:'Nâu vang',p:338000,id:'48211805979',s:['S','M','L'],pk:'p-polo',g:['p-polo',...gal('polo',7)],sz:'polo',b:['Dệt kim Mongtoghi, bề mặt tinh tế','Cổ V mở, không cúc','Bo dệt ở gấu giữ form gọn','Ít nhăn, mềm mịn, co giãn tự nhiên','Form Regular Fit, suông nhẹ','Sản xuất tại Việt Nam'],c:['Chất liệu: dệt kim Mongtoghi, thoáng khí, co giãn','Lộn trái áo khi giặt, nước dưới 30°C','Không dùng chất tẩy chứa clo, không ngâm lâu','Phơi nơi thoáng mát, tránh nắng trực tiếp','Phơi ngang hoặc gấp đôi qua móc để không giãn vai']},
  {k:'quan-dai',cat:'he',nm:'Quần dài linen ống suông',col:'Trắng kem',p:338000,id:'55811784533',s:['S','M','L'],pk:'p-trousers',g:['p-trousers',...gal('trousers',6)],sz:'trousers',b:['Linen cao cấp, bề mặt vải tự nhiên','Form Relaxed Straight Fit, ống suông','Cạp tối giản','Túi hai bên tiện dụng','Dễ phối với sơ mi, polo hoặc áo thun','Sản xuất tại Việt Nam'],c:LINC},
@@ -317,9 +318,7 @@ const SIZES={
 const szTable=(k,sel)=>{const d=SIZES[k];if(d.multi)return d.multi.map(m=>`<p class="cap" style="margin-top:14px;color:var(--ink)">${m.t}</p>`+one(m,sel)).join('')+note;return one(d,sel)+note};
 const note=`<p class="sznote">Số đo tính bằng cm, có thể chênh 1–2 cm. Đứng giữa hai size, bạn nên chọn size lớn hơn hoặc nhắn để được tư vấn.</p>`;
 const one=(d,sel)=>{return `<div class="sztw"><table class="sztab"><thead><tr>${d.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${d.r.map(r=>`<tr data-s="${r[0]}" class="${r[0]===sel?'on':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
-const F=[['all','Tất cả'],['dong','Thu đông'],['he','Xuân Hè']];
-/* Hộp quà Noel tạm ẩn (Huy 13/12): xoá dòng dưới để hiện lại */
-P.splice(P.findIndex(x=>x.k==='hop-qua'),1);
+const F=[['all','Tất cả'],['dong','Thu đông'],['qua','Quà Noel'],['he','Xuân Hè']];
 const COMBO=[['Sơ mi linen + Quần dài linen',629000,685000,'g-shirt-4'],['Polo dệt kim + Quần dài linen',619000,676000,'g-trousers-2'],['Sơ mi linen + Quần short linen',549000,604000,'g-shorts-7'],['Polo dệt kim + Quần short linen',539000,595000,'g-shorts-5']];
 
 const card=x=>`<a class="it" href="#sp-${x.k}"><div class="ph"><img src="img/${x.pk}.webp" alt="${esc(x.nm+' '+x.col)}" loading="lazy"><img src="img/${x.g[1]}.webp" alt="" loading="lazy">${x.tag?`<span class="tg cap">${esc(x.tag)}</span>`:''}</div><div class="nm cap">${esc(x.nm)} / ${esc(x.col)}</div><div class="pr">${vnd(x.p)}</div></a>`;
@@ -337,13 +336,13 @@ let cur='all';try{cur=localStorage.getItem('hf')||'all'}catch(e){}
 const renderGrid=()=>{grid.innerHTML=P.filter(x=>cur==='all'||x.cat===cur).map(card).join('');filt.innerHTML=F.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')};
 filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('hf',cur)}catch(e){}renderGrid()});
 renderGrid();
-document.getElementById('feat').innerHTML=['zip-navy','zip-olive','so-mi','polo'].map(k=>card(P.find(x=>x.k===k))).join('');
+document.getElementById('feat').innerHTML=['hop-qua','zip-navy','zip-olive','so-mi'].map(k=>card(P.find(x=>x.k===k))).join('');
 
 /* collections */
 const COLS={'thu-dong':{nm:'Drop 2 · Thu Đông',sub:'Bộ sưu tập The Everyday',d:'Áo khoác len kéo khoá hai chiều, dệt kim 100% cotton, hai màu Navy và Olive Khaki. Dáng Regular Fit, cổ trụ, tay raglan dệt gân.',cats:['dong','qua'],lb:[['lbz-3','Navy và Olive Khaki'],['lbz-2','Introducing The Everyday Drop 2'],['lbz-4','Full Zip Knit Navy'],['lbz-5','Full Zip Knit Olive Khaki']]},
  'xuan-he':{nm:'Drop 1 · Xuân Hè',sub:'Bộ sưu tập The Everyday',d:'Sơ mi linen, polo dệt kim Mongtoghi, quần dài và quần short linen. Chất liệu thoáng mát, phom tối giản, dễ phối cho ngày thường và du lịch.',cats:['he'],lb:[['lb-1','Introducing The Everyday'],['lb-2','Polo Mongtoghi nâu vang'],['lb-3','Polo và quần linen'],['lb-4','Sơ mi linen navy'],['lb-5','Short linen và sơ mi']]}};
 const colEl=document.getElementById('col');
-const lbHtml=c=>{const ps=P.filter(x=>c.cats.includes(x.cat)&&x.g);const lists=ps.map(x=>x.g.filter(f=>!f.startsWith('p-')).map(f=>[f,x.nm+' '+x.col]));const por=[];for(let i=0;lists.some(l=>l[i]);i++)lists.forEach(l=>{if(l[i])por.push(l[i])});
+const lbHtml=c=>{const ps=P.filter(x=>c.cats.includes(x.cat)&&x.g&&x.cat!=='qua');const lists=ps.map(x=>x.g.filter(f=>!f.startsWith('p-')).map(f=>[f,x.nm+' '+x.col]));const por=[];for(let i=0;lists.some(l=>l[i]);i++)lists.forEach(l=>{if(l[i])por.push(l[i])});
  const land=[...c.lb];const out=[];let pi=0,t=0;const im=(f,a,cl)=>`<figure class="${cl}"><img src="img/${f}.webp" alt="${esc(a)}" loading="lazy"></figure>`;
  while(pi<por.length||land.length){if(t%2===0&&land.length){const[f,a]=land.shift();out.push(im(f,a,'l'))}
   let n=t%2===0?3:2;const rem=por.length-pi;if(rem<n)n=rem>=2?2:0;if(!n&&!land.length)break;for(let j=0;j<n&&pi<por.length;j++,pi++)out.push(im(por[pi][0],por[pi][1],n===3?'p3'+(j===0?' f':''):'p2'));t++;if(pi>=por.length&&!land.length)break}
@@ -372,7 +371,7 @@ const renderPd=x=>{
   const buy=x.id?ext(SPU(x.id),ICON.sp+'Mua trên Shopee','main')+ext(CH.ig.dm,ICON.ig+'Nhắn Instagram')+ext(CH.fb.url,ICON.fb+'Nhắn Facebook')
                 :ext(CH.ig.dm,ICON.ig+'Đặt qua Instagram','main')+ext(CH.fb.url,ICON.fb+'Đặt qua Facebook');
   pd.innerHTML=`<div class="crumb cap"><a href="#top">Trang chủ</a> / <a href="#san-pham">Sản phẩm</a> / ${esc(x.nm)}</div>
-  <div class="pdg"><div class="gw"><div class="gal" id="gal">${x.g.map((f,i)=>`<img src="img/${f}.webp" alt="${esc(x.nm+' '+x.col)} ảnh ${i+1}" ${i>1?'loading="lazy"':''}>`).join('')}</div><span class="gcnt" id="gcnt">1 / ${x.g.length}</span></div>
+  <div class="pdg"><div class="gw"><div class="gal${x.sq?' sq':''}" id="gal">${x.g.map((f,i)=>`<img src="img/${f}.webp" alt="${esc(x.nm+' '+x.col)} ảnh ${i+1}" ${i>1?'loading="lazy"':''}>`).join('')}</div><span class="gcnt" id="gcnt">1 / ${x.g.length}</span></div>
   <div class="info"><h1>${esc(x.nm)} / ${esc(x.col)}</h1><div class="pr">${vnd(x.p)}</div>
    ${fam.length>1?`<div class="opt"><span class="cap mute">Màu: ${esc(x.col)}</span><div class="chips">${fam.map(y=>`<a href="#sp-${y.k}" class="${y.k===x.k?'on':''}" aria-label="${esc(y.col)}"><i style="background:${y.sw}"></i>${esc(y.col)}</a>`).join('')}</div></div>`:''}
    <div class="opt"><span class="cap mute" id="szl">Size${selSize&&x.s.includes(selSize)?': '+selSize:''}</span><div class="chips" id="szc">${x.s.map(s=>`<button type="button" aria-pressed="${s===selSize}">${s}</button>`).join('')}</div></div>
