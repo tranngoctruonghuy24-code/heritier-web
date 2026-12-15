@@ -95,6 +95,7 @@ body.v-col .home{display:none}body.v-col .col{display:block}
 @media(max-width:700px){.cols{grid-template-columns:1fr}}
 .gift{background:var(--choc);color:var(--onc);display:grid;grid-template-columns:1fr 1fr}
 .gift .ph{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--choc)}
+.gift .ph.one{grid-template-columns:1fr;align-self:center}.gift .ph.one img{aspect-ratio:1/1;height:auto}
 .gift .ph img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
 .gift .tx{display:grid;align-content:center;gap:16px;padding:clamp(28px,5vw,72px)}
 .gift h2{font-size:clamp(26px,3vw,38px);font-weight:500;line-height:1.15}
@@ -227,7 +228,7 @@ body.v-pd .home,body.v-shop .home{display:none}body.v-pd .pd,body.v-shop .shop{d
 
 
 <section class="gift" id="qua-noel">
-  <div class="ph"><img src="img/xmas-45.webp" alt="Christmas Gift Set HÉRITIER" loading="lazy"><img src="img/xmas-3.webp" alt="Áo khoác len kéo khoá Olive" loading="lazy"></div>
+  <a class="ph one" href="#sp-hop-qua"><img src="img/xmas-sq.webp" alt="Christmas Gift Set HÉRITIER" loading="lazy"></a>
   <div class="tx">
     <span class="cap">Đang mở bán · 15/12 đến 25/12 · chỉ 30 hộp</span>
     <h2>Hộp quà Giáng Sinh, dành riêng size S</h2>
